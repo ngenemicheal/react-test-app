@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import "./App.css";
 
 const Button = ({ label, bgColor, borderColor, onClick }) => {
     return (
@@ -15,6 +16,7 @@ const App3 = () => {
     const [message, setMessage] = useState("press a button!");
     const [toggled, setToggled] = useState(false);
     const [iconToggled, setIconToggled] = useState(false);
+    const [count, setCount] = useState(0);
 
     const buttons = [
         {
@@ -48,6 +50,7 @@ const App3 = () => {
             <div className="mb-5 text-2xl font-medium text-stone-700">
                 {message}
             </div>
+
             <div className="flex justify-start gap-5 text-stone-800">
                 {buttons.map((btn, idx) => (
                     <Button
@@ -59,6 +62,7 @@ const App3 = () => {
                     />
                 ))}
             </div>
+
             <div className="mt-5">
                 <Button
                     label="Reset"
@@ -80,8 +84,7 @@ const App3 = () => {
                     <button
                         className="px-3 py-1 bg-green-700 rounded-full text-green-100"
                         onClick={() => {
-                            const face_icon =
-                                document.getElementById("faceIcon");
+                            const face_icon = document.getElementById("faceIcon");
                             face_icon.classList.toggle("hidden");
                         }}
                     >
@@ -132,7 +135,11 @@ const App3 = () => {
                 </div>
             </div>
 
-            <div className="mt-5"></div>
+            <div className="mt-5 flex justify-center items-center gap-5">
+                <button className="px-3 py-1 bg-red-500 rounded-lg flex justify-center items-center font-bold text-xl cursor-pointer" onClick={() => setCount(count - 1)}>-</button>
+                <div className="text-lg font-semibold">{count}</div>
+                <button className="px-3 py-1 bg-green-500 rounded-lg flex justify-center items-center font-bold text-xl cursor-pointer" onClick={() => setCount(count + 1)}>+</button>
+            </div>
         </div>
     );
 };
